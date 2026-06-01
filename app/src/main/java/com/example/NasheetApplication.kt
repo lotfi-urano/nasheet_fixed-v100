@@ -20,7 +20,9 @@ class NasheetApplication : Application() {
             MIGRATION_5_6,
             MIGRATION_6_7
         )
-        .fallbackToDestructiveMigration()
+        // Destructive fallback removed to prevent silent loss of children's
+        // profiles and progress. Only allow it on downgrades (developer-only
+        // path) so a user reinstalling an older build doesn't crash.
         .fallbackToDestructiveMigrationOnDowngrade()
         .build()
     }
